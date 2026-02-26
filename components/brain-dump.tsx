@@ -19,7 +19,7 @@ import {
 import { ProModal } from "@/components/pro-modal"
 
 const STORAGE_KEY = "neural-braindump-notes"
-const FREE_CHAR_LIMIT = 500
+const FREE_CHAR_LIMIT = 300
 
 interface SavedNote {
   id: string
@@ -166,7 +166,7 @@ export function BrainDump() {
       </div>
 
       {/* Character counter with progress bar */}
-      <div className="flex items-center justify-between mb-3 px-1">
+      <div className="flex items-center justify-between mb-1 px-1">
         <div className="flex-1 h-1 rounded-full bg-secondary/80 mr-3 overflow-hidden">
           <div
             className={`h-full rounded-full transition-all duration-300 ${
@@ -181,6 +181,22 @@ export function BrainDump() {
           {text.length}/{FREE_CHAR_LIMIT}
         </span>
       </div>
+
+      {/* Upgrade prompt when at limit */}
+      {text.length >= FREE_CHAR_LIMIT && (
+        <div className="flex items-center gap-2 px-3 py-2 mb-3 rounded-xl bg-destructive/10 border border-destructive/20">
+          <Lock className="w-3.5 h-3.5 text-destructive shrink-0" />
+          <span className="text-[10px] text-destructive font-medium flex-1">
+            Upgrade necessario para sincronizar pensamentos na nuvem.
+          </span>
+          <a
+            href="/arsenal"
+            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F59E0B]/15 text-[#F59E0B] text-[10px] font-bold hover:bg-[#F59E0B]/25 transition-colors shrink-0"
+          >
+            Upgrade
+          </a>
+        </div>
+      )}
 
       {/* Action Buttons */}
       <div className="flex gap-2.5 mb-2">

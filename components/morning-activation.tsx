@@ -309,11 +309,17 @@ export function MorningActivation() {
               />
               <div className="flex items-center justify-between mt-1">
                 {isAtLimit ? (
-                  <div className="flex items-center gap-1.5">
-                    <Lock className="w-3 h-3 text-destructive" />
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <Lock className="w-3 h-3 text-destructive shrink-0" />
                     <span className="text-[10px] text-destructive font-medium">
-                      Limite gratuito atingido. Desbloqueie o Arsenal Pro para expansao neural ilimitada.
+                      Limite de Expansao Neural atingido. Assine o Arsenal Pro para liberar escrita ilimitada e backup.
                     </span>
+                    <a
+                      href="/arsenal"
+                      className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#F59E0B]/15 text-[#F59E0B] text-[10px] font-bold hover:bg-[#F59E0B]/25 transition-colors"
+                    >
+                      Upgrade
+                    </a>
                   </div>
                 ) : (
                   <span className="text-[10px] text-transparent">.</span>
