@@ -5,7 +5,6 @@ import { AppHeader } from "@/components/app-header"
 import { PromoBanner } from "@/components/promo-banner"
 import { HomeDashboard } from "@/components/home-dashboard"
 import { NeuralPlaylists } from "@/components/neural-playlists"
-import { GammaFocusButton } from "@/components/gamma-focus-button"
 import { NeuralAcademy } from "@/components/neural-academy"
 import { MorningActivation } from "@/components/morning-activation"
 import { Arsenal } from "@/components/arsenal"
@@ -14,10 +13,13 @@ import { BottomNav, type Tab } from "@/components/bottom-nav"
 import { BrainDumpFab } from "@/components/brain-dump-fab"
 import { StickyAudioPlayer } from "@/components/sticky-audio-player"
 import { ProModal } from "@/components/pro-modal"
+import { useAudioPlayer } from "@/lib/audio-context"
 
 export default function HomePage() {
   const [activeTab, setActiveTab] = useState<Tab>("home")
   const [proModalOpen, setProModalOpen] = useState(false)
+  const { currentTrack } = useAudioPlayer()
+  const isPlayerVisible = !!currentTrack
 
   return (
     <div className="min-h-dvh bg-background max-w-md mx-auto relative">
@@ -31,7 +33,7 @@ export default function HomePage() {
       />
 
       {/* Scrollable content */}
-      <main className="relative z-10 pb-36">
+      <main className={`relative z-10 ${isPlayerVisible ? "pb-44" : "pb-24"}`}>
         <AppHeader />
 
         {activeTab === "home" && (
@@ -41,7 +43,6 @@ export default function HomePage() {
               onNavigateToTab={(tab) => setActiveTab(tab as Tab)}
             />
             <HomeDashboard onNavigateToTab={(tab) => setActiveTab(tab as Tab)} />
-            <GammaFocusButton />
             <NeuralPlaylists />
           </>
         )}
@@ -57,11 +58,11 @@ export default function HomePage() {
         {activeTab === "arsenal" && <Arsenal />}
       </main>
 
-      {/* Sticky Audio Player - above BottomNav */}
-      <StickyAudioPlayer />
+      {/* Sticky Audio Player - only visible when playing */}
+      {isPlayerVisible && <StickyAudioPlayer />}
 
       {/* Brain Dump FAB */}
-      <BrainDumpFab />
+      <BrainDumpFab isPlayerVisible={isPlayerVisible} />
 
       <BottomNav activeTab={activeTab} onTabChange={setActiveTab} />
 

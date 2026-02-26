@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Brain, X } from "lucide-react"
 import { BrainDump } from "@/components/brain-dump"
 
-export function BrainDumpFab() {
+export function BrainDumpFab({ isPlayerVisible = false }: { isPlayerVisible?: boolean }) {
   const [open, setOpen] = useState(false)
 
   return (
@@ -13,7 +13,12 @@ export function BrainDumpFab() {
       {!open && (
         <button
           onClick={() => setOpen(true)}
-          className="fixed bottom-[calc(5rem+env(safe-area-inset-bottom,8px))] right-4 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-[0_4px_20px_rgba(0,212,255,0.4)] active:scale-[0.93] transition-all animate-neon-pulse"
+          className="fixed right-4 z-50 flex items-center justify-center w-14 h-14 rounded-full bg-primary text-primary-foreground shadow-[0_4px_20px_rgba(0,212,255,0.4)] active:scale-[0.93] transition-all animate-neon-pulse"
+          style={{
+            bottom: isPlayerVisible
+              ? "calc(10rem + env(safe-area-inset-bottom, 8px))"
+              : "calc(5rem + env(safe-area-inset-bottom, 8px))",
+          }}
           aria-label="Abrir Brain Dump"
         >
           <Brain className="w-6 h-6" />

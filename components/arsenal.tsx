@@ -7,13 +7,13 @@ import {
   ExternalLink,
   Star,
   Tag,
-  MessageCircle,
   Download,
   BookOpen,
   GraduationCap,
   ListChecks,
   Package,
   AlertTriangle,
+  RefreshCw,
 } from "lucide-react"
 
 interface Product {
@@ -160,7 +160,7 @@ const equipmentProducts: EquipmentProduct[] = [
     description: "Caneca de ceramica 350ml com logo Metodo Neural. Design minimalista preto fosco.",
     price: "R$ 59,90",
     image: "/images/kit-foco.jpg",
-    badge: "Novo",
+    badge: "Drop",
     badgeColor: "#00D4FF",
     buyUrl: "https://www.mercadolivre.com.br",
     stock: 15,
@@ -171,46 +171,24 @@ const equipmentProducts: EquipmentProduct[] = [
     description: "Sacola ecologica 100% algodao organico com estampa exclusiva do Metodo Neural.",
     price: "R$ 39,90",
     image: "/images/kit-sono.jpg",
+    badge: "Drop",
+    badgeColor: "#00D4FF",
     buyUrl: "https://www.mercadolivre.com.br",
-    stock: 4,
+    stock: 10,
   },
   {
-    id: "garrafa-termica",
-    name: "Garrafa Termica 750ml",
-    description: "Garrafa de aco inox dupla parede. Mantem gelado 24h. Gravacao laser Metodo Neural.",
-    price: "R$ 89,90",
-    originalPrice: "R$ 129,90",
+    id: "camiseta-neural",
+    name: "Camiseta Metodo Neural",
+    description: "Camiseta premium 100% algodao pima. Estampa frontal minimalista com logo neon.",
+    price: "R$ 79,90",
+    originalPrice: "R$ 119,90",
     image: "/images/magnesio-treonato.jpg",
-    badge: "-31%",
-    badgeColor: "#F59E0B",
+    badge: "Drop",
+    badgeColor: "#00D4FF",
     buyUrl: "https://www.mercadolivre.com.br",
-    stock: 2,
+    stock: 8,
   },
 ]
-
-const WHATSAPP_NUMBER = "5511999999999"
-const WHATSAPP_MESSAGE = "Oi! Vim pelo app Metodo Neural e gostaria de falar com um consultor."
-
-function StarRating({ rating, reviews }: { rating: number; reviews: number }) {
-  return (
-    <div className="flex items-center gap-1.5">
-      <div className="flex items-center gap-0.5">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Star
-            key={star}
-            className="w-3 h-3"
-            fill={star <= Math.round(rating) ? "#F59E0B" : "transparent"}
-            stroke={star <= Math.round(rating) ? "#F59E0B" : "#6B7084"}
-            strokeWidth={1.5}
-          />
-        ))}
-      </div>
-      <span className="text-[10px] text-muted-foreground">
-        {rating} ({reviews})
-      </span>
-    </div>
-  )
-}
 
 function StockBadge({ stock }: { stock?: number }) {
   const { isLow, label } = checkStock(stock)
@@ -225,9 +203,7 @@ function StockBadge({ stock }: { stock?: number }) {
 
 export function Arsenal() {
   const [hoveredId, setHoveredId] = useState<string | null>(null)
-  const [activeTab, setActiveTab] = useState<"kits" | "digital" | "equipment">("kits")
-
-  const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(WHATSAPP_MESSAGE)}`
+  const [activeTab, setActiveTab] = useState<"kits" | "digital" | "drop">("kits")
 
   return (
     <section className="px-5 pt-2 pb-32 relative">
@@ -271,15 +247,15 @@ export function Arsenal() {
           Produtos Digitais
         </button>
         <button
-          onClick={() => setActiveTab("equipment")}
+          onClick={() => setActiveTab("drop")}
           className={`shrink-0 flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl text-xs font-semibold transition-all ${
-            activeTab === "equipment"
+            activeTab === "drop"
               ? "bg-[#34D399]/15 text-[#34D399] border border-[#34D399]/30"
               : "bg-secondary/50 text-muted-foreground border border-border/30"
           }`}
         >
           <Package className="w-3.5 h-3.5" />
-          Equipamentos
+          Drop
         </button>
       </div>
 
@@ -357,6 +333,27 @@ export function Arsenal() {
               </div>
             </article>
           ))}
+            {/* Recompra suggestion tag */}
+          <div className="rounded-2xl border border-primary/20 bg-primary/5 p-4">
+            <div className="flex items-center gap-2 mb-2">
+              <RefreshCw className="w-4 h-4 text-primary" />
+              <span className="text-xs font-semibold text-foreground">Sugestao de Recompra: 30 dias</span>
+            </div>
+            <p className="text-[11px] text-muted-foreground leading-relaxed mb-3">
+              Com base no consumo medio, seu estoque pode acabar em breve.
+            </p>
+            <div className="w-full h-2 rounded-full bg-secondary overflow-hidden">
+              <div
+                className="h-full rounded-full bg-gradient-to-r from-primary to-primary/60 transition-all duration-1000"
+                style={{ width: "70%" }}
+              />
+            </div>
+            <div className="flex items-center justify-between mt-1.5">
+              <span className="text-[10px] text-muted-foreground">Dia 1</span>
+              <span className="text-[10px] text-primary font-medium">~21 de 30 dias</span>
+              <span className="text-[10px] text-muted-foreground">Dia 30</span>
+            </div>
+          </div>
         </div>
       )}
 
@@ -438,7 +435,7 @@ export function Arsenal() {
       )}
 
       {/* Equipment Products */}
-      {activeTab === "equipment" && (
+      {activeTab === "drop" && (
         <div className="flex flex-col gap-4">
           {equipmentProducts.map((product) => (
             <article
@@ -508,17 +505,7 @@ export function Arsenal() {
         </div>
       )}
 
-      {/* Floating WhatsApp Button */}
-      <a
-        href={whatsappUrl}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="fixed bottom-24 right-4 z-50 flex items-center gap-2 px-4 py-3 rounded-full bg-[#25D366] text-[#FFFFFF] font-semibold text-sm shadow-[0_4px_20px_rgba(37,211,102,0.4)] active:scale-[0.95] transition-all"
-        aria-label="Falar com consultor via WhatsApp"
-      >
-        <MessageCircle className="w-5 h-5" fill="#FFFFFF" />
-        <span className="hidden sm:inline">Falar com Consultor</span>
-      </a>
+      {/* Floating WhatsApp Button removed */}
     </section>
   )
 }

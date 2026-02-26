@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useMemo } from "react"
-import { GraduationCap, Play, Clock, X, Lock, Crown, BookOpen, ChevronRight, ArrowLeft } from "lucide-react"
+import { GraduationCap, Play, Clock, X, Lock, Crown, BookOpen, ChevronRight, ArrowLeft, Headphones } from "lucide-react"
 import {
   videoLinks,
   isYouTubeUrl,
@@ -13,6 +13,7 @@ import {
 } from "@/lib/media-links"
 import { ProModal } from "@/components/pro-modal"
 import { BiohackerLibrary } from "@/components/biohacker-library"
+import { GuidedMeditations } from "@/components/guided-meditations"
 
 /**
  * Returns a Set of video IDs that are the first in their category (free to watch).
@@ -98,7 +99,7 @@ function YouTubeThumbnail({ url }: { url: string }) {
 }
 
 export function NeuralAcademy() {
-  const [view, setView] = useState<"landing" | "videos" | "library">("landing")
+  const [view, setView] = useState<"landing" | "videos" | "library" | "meditations">("landing")
   const [activeVideo, setActiveVideo] = useState<VideoLink | null>(null)
   const [activeCategory, setActiveCategory] = useState<string>("Todos")
   const [proModalOpen, setProModalOpen] = useState(false)
@@ -183,6 +184,26 @@ export function NeuralAcademy() {
             </div>
             <ChevronRight className="w-5 h-5 text-muted-foreground/40 shrink-0 group-hover:text-[#34D399] transition-colors" />
           </button>
+
+          {/* Meditations card */}
+          <button
+            onClick={() => setView("meditations")}
+            className="relative flex items-center gap-4 p-5 rounded-2xl border border-[#A78BFA]/20 bg-gradient-to-r from-[#A78BFA]/8 to-[#A78BFA]/3 text-left transition-all active:scale-[0.98] group"
+          >
+            <div className="flex items-center justify-center w-14 h-14 rounded-xl bg-[#A78BFA]/15 shrink-0">
+              <Headphones className="w-6 h-6 text-[#A78BFA]" />
+            </div>
+            <div className="flex-1 min-w-0">
+              <h3 className="text-base font-bold text-foreground mb-0.5">Meditacoes Guiadas</h3>
+              <p className="text-xs text-muted-foreground leading-relaxed">
+                Sessoes guiadas para foco, sono e clareza
+              </p>
+              <span className="text-[10px] text-[#A78BFA] font-medium mt-1 inline-block">
+                Sessoes gratuitas disponveis
+              </span>
+            </div>
+            <ChevronRight className="w-5 h-5 text-muted-foreground/40 shrink-0 group-hover:text-[#A78BFA] transition-colors" />
+          </button>
         </div>
 
         <ProModal open={proModalOpen} onClose={() => setProModalOpen(false)} />
@@ -202,6 +223,22 @@ export function NeuralAcademy() {
           Voltar
         </button>
         <BiohackerLibrary />
+      </section>
+    )
+  }
+
+  // ---- MEDITATIONS VIEW ----
+  if (view === "meditations") {
+    return (
+      <section className="px-5 pt-2 pb-28">
+        <button
+          onClick={() => setView("landing")}
+          className="flex items-center gap-1.5 text-xs text-muted-foreground mb-4 hover:text-foreground transition-colors"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Voltar
+        </button>
+        <GuidedMeditations />
       </section>
     )
   }

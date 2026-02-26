@@ -73,7 +73,7 @@ export function GuidedMeditations() {
   const freeCount = meditationLinks.filter((m) => m.isFree).length
 
   return (
-    <section className="px-5 mt-6 pb-28">
+    <section className="mt-2">
       {/* Header */}
       <div className="flex items-center gap-2.5 mb-4">
         <div className="flex items-center justify-center w-8 h-8 rounded-lg bg-[#A78BFA]/10">

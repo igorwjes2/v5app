@@ -464,9 +464,10 @@ function NeonResultModal({
   onShopClick: () => void
   onProClick: () => void
 }) {
-  const isElite = result.score >= 60
-  const neonColor = isElite ? "#34D399" : "#FF4D6A"
-  const label = isElite ? "ELITE" : "VENENO"
+  const isElite = result.score >= 70
+  const isAcceptable = result.score >= 40 && result.score < 70
+  const neonColor = isElite ? "#34D399" : isAcceptable ? "#F59E0B" : "#FF4D6A"
+  const label = isElite ? "ELITE" : isAcceptable ? "ACEITAVEL" : "VENENO"
 
   return (
     <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">

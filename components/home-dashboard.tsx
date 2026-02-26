@@ -6,7 +6,6 @@ import {
   Activity,
   ShoppingBag,
   ChevronRight,
-  Headphones,
 } from "lucide-react"
 
 interface DashboardCard {
@@ -25,23 +24,15 @@ const dashboardCards: DashboardCard[] = [
     subtitle: "Complete sua rotina de hoje",
     icon: <Sunrise className="w-4 h-4" />,
     accentColor: "#FF8C42",
-    tab: "home",
+    tab: "activation",
   },
   {
     id: "academy",
     title: "Neural Academy",
-    subtitle: "6 aulas disponiveis",
+    subtitle: "Aulas, artigos e meditacoes",
     icon: <GraduationCap className="w-4 h-4" />,
     accentColor: "#00D4FF",
     tab: "academy",
-  },
-  {
-    id: "meditar",
-    title: "Meditacoes",
-    subtitle: "10 sessoes guiadas",
-    icon: <Headphones className="w-4 h-4" />,
-    accentColor: "#A78BFA",
-    tab: "meditar",
   },
   {
     id: "tracker",
@@ -52,12 +43,12 @@ const dashboardCards: DashboardCard[] = [
     tab: "tracker",
   },
   {
-    id: "lojinha",
-    title: "Lojinha Neural",
-    subtitle: "Ofertas em destaque",
+    id: "arsenal",
+    title: "Arsenal Neural",
+    subtitle: "Kits, digitais e drop",
     icon: <ShoppingBag className="w-4 h-4" />,
     accentColor: "#F59E0B",
-    tab: "lojinha",
+    tab: "arsenal",
   },
 ]
 
