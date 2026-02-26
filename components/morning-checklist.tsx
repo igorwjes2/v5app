@@ -157,6 +157,52 @@ export function MorningChecklist() {
           />
         </div>
 
+        {/* Checklist - now at top, right below progress */}
+        <div className="flex flex-col gap-2 mb-4">
+          {items.map((item) => (
+            <button
+              key={item.id}
+              onClick={() => toggleItem(item.id)}
+              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 text-left ${
+                item.checked
+                  ? "bg-primary/5"
+                  : "bg-secondary/50 hover:bg-secondary"
+              }`}
+            >
+              <div
+                className={`flex items-center justify-center w-5 h-5 rounded-md border transition-all duration-300 shrink-0 ${
+                  item.checked
+                    ? "bg-primary border-primary neon-glow"
+                    : "border-border"
+                }`}
+              >
+                {item.checked && (
+                  <Check className="w-3 h-3 text-primary-foreground" />
+                )}
+              </div>
+              <span
+                className={`text-sm transition-all duration-300 ${
+                  item.checked
+                    ? "text-muted-foreground line-through"
+                    : "text-foreground"
+                }`}
+              >
+                {item.label}
+              </span>
+            </button>
+          ))}
+        </div>
+
+        {/* All done celebration */}
+        {allDone && hydrated && (
+          <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#34D399]/10 border border-[#34D399]/20 mb-4">
+            <Check className="w-4 h-4 text-[#34D399]" />
+            <span className="text-xs text-[#34D399] font-medium">
+              Ativacao completa! Seu cerebro agradece.
+            </span>
+          </div>
+        )}
+
         {/* Activation fields */}
         <div className="flex flex-col gap-2 mb-4">
           <div>
@@ -198,52 +244,6 @@ export function MorningChecklist() {
               className="w-full bg-secondary/60 border border-border/60 rounded-xl px-3 py-2 text-xs text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-1 focus:ring-[#34D399]/40 focus:border-[#34D399]/30 transition-all"
             />
           </div>
-        </div>
-
-        {/* All done celebration */}
-        {allDone && hydrated && (
-          <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-[#34D399]/10 border border-[#34D399]/20 mb-3">
-            <Check className="w-4 h-4 text-[#34D399]" />
-            <span className="text-xs text-[#34D399] font-medium">
-              Ativacao completa! Seu cerebro agradece.
-            </span>
-          </div>
-        )}
-
-        {/* Checklist */}
-        <div className="flex flex-col gap-2">
-          {items.map((item) => (
-            <button
-              key={item.id}
-              onClick={() => toggleItem(item.id)}
-              className={`flex items-center gap-3 px-3 py-2.5 rounded-xl transition-all duration-300 text-left ${
-                item.checked
-                  ? "bg-primary/5"
-                  : "bg-secondary/50 hover:bg-secondary"
-              }`}
-            >
-              <div
-                className={`flex items-center justify-center w-5 h-5 rounded-md border transition-all duration-300 shrink-0 ${
-                  item.checked
-                    ? "bg-primary border-primary neon-glow"
-                    : "border-border"
-                }`}
-              >
-                {item.checked && (
-                  <Check className="w-3 h-3 text-primary-foreground" />
-                )}
-              </div>
-              <span
-                className={`text-sm transition-all duration-300 ${
-                  item.checked
-                    ? "text-muted-foreground line-through"
-                    : "text-foreground"
-                }`}
-              >
-                {item.label}
-              </span>
-            </button>
-          ))}
         </div>
 
         {/* Persistence hint */}

@@ -190,6 +190,28 @@ const equipmentProducts: EquipmentProduct[] = [
   },
 ]
 
+function StarRating({ rating, reviews }: { rating: number; reviews: number }) {
+  return (
+    <div className="flex items-center gap-1.5">
+      <div className="flex items-center gap-0.5">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star
+            key={i}
+            className="w-3 h-3"
+            fill={i < Math.round(rating) ? "#F59E0B" : "transparent"}
+            stroke={i < Math.round(rating) ? "#F59E0B" : "currentColor"}
+            strokeWidth={1.5}
+            style={{ color: i < Math.round(rating) ? "#F59E0B" : "var(--muted-foreground)" }}
+          />
+        ))}
+      </div>
+      <span className="text-[10px] text-muted-foreground">
+        {rating} ({reviews})
+      </span>
+    </div>
+  )
+}
+
 function StockBadge({ stock }: { stock?: number }) {
   const { isLow, label } = checkStock(stock)
   if (!isLow) return null

@@ -1,11 +1,12 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { Sunrise, Check, RotateCcw, ChevronDown, ChevronUp, Headphones } from "lucide-react"
+import { Sunrise, Check, RotateCcw, ChevronDown, ChevronUp, Headphones, Lock } from "lucide-react"
 import { Progress } from "@/components/ui/progress"
 
 const STORAGE_KEY = "neural-morning-checklist"
 const ACTIVATION_STORAGE_KEY = "neural-morning-activation-v2"
+const CHAR_LIMIT = 500
 
 interface CheckItem {
   id: string
@@ -151,6 +152,7 @@ export function MorningActivation() {
   }, [])
 
   const updateActivation = (field: keyof ActivationFields, value: string) => {
+    if (value.length > CHAR_LIMIT) return
     setActivation((prev) => {
       const updated = { ...prev, [field]: value }
       saveActivation(updated)
@@ -269,36 +271,64 @@ export function MorningActivation() {
 
       {/* Activation Fields - Expandable Textareas */}
       <div className="flex flex-col gap-4 mb-6">
-        {fieldConfigs.map((cfg) => (
-          <div key={cfg.key}>
-            <label
-              htmlFor={`activation-${cfg.key}`}
-              className="text-[10px] font-semibold uppercase tracking-wider mb-1.5 block"
-              style={{ color: cfg.color }}
-            >
-              {cfg.label}
-            </label>
-            <textarea
-              id={`activation-${cfg.key}`}
-              value={activation[cfg.key]}
-              onChange={(e) => updateActivation(cfg.key, e.target.value)}
-              placeholder={cfg.placeholder}
-              rows={cfg.minRows}
-              className="w-full bg-secondary/60 border border-border/60 rounded-xl px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 resize-y focus:outline-none focus:ring-1 transition-all leading-relaxed"
-              style={{
-                minHeight: `${cfg.minRows * 2.2}rem`,
-              }}
-              onFocus={(e) => {
-                e.currentTarget.style.borderColor = `${cfg.color}40`
-                e.currentTarget.style.boxShadow = `0 0 0 1px ${cfg.color}30`
-              }}
-              onBlur={(e) => {
-                e.currentTarget.style.borderColor = ""
-                e.currentTarget.style.boxShadow = ""
-              }}
-            />
-          </div>
-        ))}
+        {fieldConfigs.map((cfg) => {
+          const charCount = activation[cfg.key].length
+          const isAtLimit = charCount >= CHAR_LIMIT
+          return (
+            <div key={cfg.key}>
+              <label
+                htmlFor={`activation-${cfg.key}`}
+                className="text-[10px] font-semibold uppercase tracking-wider mb-1.5 block"
+                style={{ color: cfg.color }}
+              >
+                {cfg.label}
+              </label>
+              <textarea
+                id={`activation-${cfg.key}`}
+                value={activation[cfg.key]}
+                onChange={(e) => updateActivation(cfg.key, e.target.value)}
+                placeholder={cfg.placeholder}
+                rows={cfg.minRows}
+                maxLength={CHAR_LIMIT}
+                className={`w-full bg-secondary/60 border rounded-xl px-3.5 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 resize-y focus:outline-none focus:ring-1 transition-all leading-relaxed ${
+                  isAtLimit ? "border-destructive/60" : "border-border/60"
+                }`}
+                style={{
+                  minHeight: `${cfg.minRows * 2.2}rem`,
+                }}
+                onFocus={(e) => {
+                  if (!isAtLimit) {
+                    e.currentTarget.style.borderColor = `${cfg.color}40`
+                    e.currentTarget.style.boxShadow = `0 0 0 1px ${cfg.color}30`
+                  }
+                }}
+                onBlur={(e) => {
+                  e.currentTarget.style.borderColor = ""
+                  e.currentTarget.style.boxShadow = ""
+                }}
+              />
+              <div className="flex items-center justify-between mt-1">
+                {isAtLimit ? (
+                  <div className="flex items-center gap-1.5">
+                    <Lock className="w-3 h-3 text-destructive" />
+                    <span className="text-[10px] text-destructive font-medium">
+                      Limite gratuito atingido. Desbloqueie o Arsenal Pro para expansao neural ilimitada.
+                    </span>
+                  </div>
+                ) : (
+                  <span className="text-[10px] text-transparent">.</span>
+                )}
+                <span
+                  className={`text-[10px] font-mono tabular-nums shrink-0 ${
+                    isAtLimit ? "text-destructive" : "text-muted-foreground/50"
+                  }`}
+                >
+                  {charCount}/{CHAR_LIMIT}
+                </span>
+              </div>
+            </div>
+          )
+        })}
       </div>
 
       {/* Checklist section - collapsible */}
